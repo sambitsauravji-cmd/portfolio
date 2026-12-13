@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sambit Sourav — Developer &amp; Vibe Coder Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Sambit Sourav — Student, Full Stack Developer, and Vibe Coder from India building clean, fast, and thoughtful web experiences."
+  />
+  <meta name="author" content="Sambit Sourav" />
+
+  <!-- Editorial Typography: Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <!-- Scroll Progress Line -->
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- =========================================================
+       EDITORIAL HEADER
+  ========================================================= -->
+  <header id="site-header" class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark" aria-label="Sambit Sourav Home">
+        <span class="brand-index">SS</span>
+        <span class="brand-title">Sambit Sourav</span>
+      </a>
+
+      <div class="header-meta">
+        <span class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Student • Vibe Coder • Open to Collabs</span>
+        </span>
+        <span id="live-ist-clock" class="mono-meta" aria-label="India Standard Time">--:-- IST</span>
+      </div>
+
+      <div class="header-controls">
+        <a href="#work" class="header-link">Projects</a>
+        <a href="#contact" class="header-link">Contact</a>
+        <button
+          id="menu-toggle"
+          class="menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="fullscreen-menu"
+        >
+          <span class="menu-btn-label">Menu</span>
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       FULLSCREEN STAGGERED NAVIGATION OVERLAY
+  ========================================================= -->
+  <nav id="fullscreen-menu" class="fullscreen-menu" aria-hidden="true" aria-label="Fullscreen Navigation">
+    <div class="fullscreen-menu-inner">
+      <div class="menu-top-row">
+        <span class="mono-label">DIRECTORY</span>
+        <button id="menu-close" class="menu-close-btn" aria-label="Close navigation menu">
+          <span>Close</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <ul class="stagger-nav">
+        <li style="--i: 0"><a href="#work" class="stagger-link"><span class="nav-num">01</span><span class="nav-word">Featured Projects</span></a></li>
+        <li style="--i: 1"><a href="#about" class="stagger-link"><span class="nav-num">02</span><span class="nav-word">About &amp; Skills</span></a></li>
+        <li style="--i: 2"><a href="#process" class="stagger-link"><span class="nav-num">03</span><span class="nav-word">How I Build</span></a></li>
+        <li style="--i: 3"><a href="#journal" class="stagger-link"><span class="nav-num">04</span><span class="nav-word">Build Notes</span></a></li>
+        <li style="--i: 4"><a href="#contact" class="stagger-link"><span class="nav-num">05</span><span class="nav-word">Get in Touch</span></a></li>
+      </ul>
+
+      <div class="menu-footer-row">
+        <div>
+          <span class="mono-label">EMAIL</span>
+          <a href="mailto:sambitsauravji@gmail.com" class="menu-email">sambitsauravji@gmail.com</a>
+        </div>
+        <div id="menu-socials" class="menu-socials"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <!-- =========================================================
+         HERO SECTION (DARK EDITORIAL)
+    ========================================================= -->
+    <section class="hero section-pad">
+      <div class="container">
+        <div class="hero-kicker reveal">
+          <span class="mono-label">INDIA • STUDENT • VIBE CODER</span>
+          <span class="mono-label" id="hero-role-kicker">
+            <span id="typewriter">Full Stack Developer</span><span class="caret" aria-hidden="true">|</span>
+          </span>
+        </div>
+
+        <h1 class="hero-headline reveal">
+          Building <em>clean</em>, fast, and thoughtful web <em>experiences</em>.
+        </h1>
+
+        <div class="hero-bottom-grid reveal">
+          <p id="hero-bio" class="hero-bio">
+            I build clean, fast, and thoughtful web experiences — combining web fundamentals with vibe coding to turn ideas into real products.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn-editorial btn-ivory">
+              <span>View Projects</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a href="#about" class="btn-editorial btn-outline">
+              <span>About &amp; Skills</span>
+            </a>
+            <button id="copy-email-hero" type="button" class="btn-editorial btn-ghost">
+              <span>Copy Email</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="hero-metrics reveal" id="hero-stats">
+          <!-- Populated from data.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         01 / FEATURED PROJECTS (LIGHT WHITE EDITORIAL CONTRAST)
+    ========================================================= -->
+    <section id="work" class="section-pad surface-light">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="mono-label">01 / PORTFOLIO</span>
+            <h2 class="section-heading">Featured <em>Projects</em></h2>
+          </div>
+          <p class="section-desc">
+            Web applications and projects I have built while learning, vibe coding, and shipping real products. Click any project to inspect its details.
+          </p>
+        </div>
+
+        <div id="work-list" class="work-list">
+          <!-- Dynamically injected from data.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         02 / ABOUT & SKILLS (DARK EDITORIAL + COLOR PHOTO)
+    ========================================================= -->
+    <section id="about" class="section-pad border-top">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="mono-label">02 / ABOUT ME</span>
+            <h2 class="section-heading">From <em>Structure</em> to Live Deploy</h2>
+          </div>
+          <p class="section-desc">
+            Student developer &amp; vibe coder — leveling up one project at a time with clean code, responsive layouts, and rapid iteration.
+          </p>
+        </div>
+
+        <div class="about-editorial-grid">
+          <div class="about-portrait-col reveal">
+            <div class="portrait-frame">
+              <img
+                src="../profile.jpg"
+                alt="Sambit Sourav"
+                class="portrait-img"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="portrait-fallback" style="display: none;">
+                <span>SS</span>
+                <small>SAMBIT SOURAV</small>
+              </div>
+            </div>
+            <div class="portrait-caption">
+              <span class="mono-label">SAMBIT SOURAV</span>
+              <span class="mono-muted">India • IST (UTC +5:30)</span>
+            </div>
+          </div>
+
+          <div class="about-narrative-col reveal">
+            <p id="about-description" class="editorial-lead">
+              I'm Sambit Sourav, a student and web developer from India with a deep interest in building things that live on the internet. I blend strong web fundamentals with modern vibe coding — going from designing the structure of a page to shipping it live fast.
+            </p>
+
+            <div class="capabilities-header">
+              <span class="mono-label">TECHNICAL SKILLS</span>
+              <div id="skills-tabs" class="filter-pills" role="tablist" aria-label="Filter skills"></div>
+            </div>
+
+            <div id="skills-grid" class="skills-matrix">
+              <!-- Dynamically injected -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         03 / HOW I BUILD (LIGHT WHITE EDITORIAL CONTRAST)
+    ========================================================= -->
+    <section id="process" class="section-pad surface-light">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="mono-label">03 / WORKFLOW</span>
+            <h2 class="section-heading">How I <em>Build</em> &amp; Vibe Code</h2>
+          </div>
+          <div class="slider-controls">
+            <button id="process-prev" type="button" class="icon-circle" aria-label="Previous step">←</button>
+            <span id="process-counter" class="mono-meta">01 / 04</span>
+            <button id="process-next" type="button" class="icon-circle" aria-label="Next step">→</button>
+          </div>
+        </div>
+
+        <div class="process-viewport reveal">
+          <div id="process-track" class="process-track">
+            <article class="process-slide">
+              <span class="slide-index">STEP 01</span>
+              <h3 class="slide-title">Understand the Idea</h3>
+              <p class="slide-copy">
+                Breaking down what the app needs to do, mapping out user actions, and keeping the core idea focused before coding.
+              </p>
+              <span class="slide-deliverable">Focus: Problem Solving &amp; Scope</span>
+            </article>
+
+            <article class="process-slide">
+              <span class="slide-index">STEP 02</span>
+              <h3 class="slide-title">Structure &amp; Vibe Prototype</h3>
+              <p class="slide-copy">
+                Sketching clean layouts in Figma or semantic HTML, then rapidly prototyping interactive concepts through focused vibe coding.
+              </p>
+              <span class="slide-deliverable">Focus: Clean UI &amp; Rapid Prototyping</span>
+            </article>
+
+            <article class="process-slide">
+              <span class="slide-index">STEP 03</span>
+              <h3 class="slide-title">Code, Refine &amp; Connect APIs</h3>
+              <p class="slide-copy">
+                Reviewing and refining JavaScript, React, or Node.js/Express code, wiring REST APIs, and making sure edge cases behave cleanly.
+              </p>
+              <span class="slide-deliverable">Focus: JavaScript, React &amp; REST APIs</span>
+            </article>
+
+            <article class="process-slide">
+              <span class="slide-index">STEP 04</span>
+              <h3 class="slide-title">Test &amp; Deploy Live</h3>
+              <p class="slide-copy">
+                Checking responsiveness across screens, versioning code cleanly on Git &amp; GitHub, and deploying live so anyone can use it.
+              </p>
+              <span class="slide-deliverable">Focus: GitHub &amp; Live Launch</span>
+            </article>
+          </div>
+          <div class="process-progress-track">
+            <div id="process-progress-bar" class="process-progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         04 / BUILD & LEARNING NOTES (DARK EDITORIAL)
+    ========================================================= -->
+    <section id="journal" class="section-pad border-top">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="mono-label">04 / NOTES</span>
+            <h2 class="section-heading">Build &amp; Learning <em>Notes</em></h2>
+          </div>
+          <p class="section-desc">
+            Short reflections from building projects, learning fundamentals, and vibe coding real web apps.
+          </p>
+        </div>
+
+        <div id="journal-grid" class="journal-grid reveal">
+          <!-- Populated from data.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         05 / CONTACT (LIGHT WHITE EDITORIAL CONTRAST)
+    ========================================================= -->
+    <section id="contact" class="section-pad surface-light">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="mono-label">05 / CONTACT</span>
+            <h2 class="section-heading">Get in <em>Touch</em></h2>
+          </div>
+          <p id="contact-intro" class="section-desc">
+            I'm currently open to new opportunities and collaborations. Whether it's a project, a question, or just a hello — my inbox is open.
+          </p>
+        </div>
+
+        <div class="contact-layout reveal">
+          <div class="contact-details">
+            <div class="detail-block">
+              <span class="mono-label">EMAIL</span>
+              <div class="email-copy-row">
+                <a id="contact-email" href="mailto:sambitsauravji@gmail.com" class="editorial-email">
+                  sambitsauravji@gmail.com
+                </a>
+                <button id="copy-email-btn" type="button" class="mini-copy-btn">Copy</button>
+              </div>
+            </div>
+
+            <div class="detail-block">
+              <span class="mono-label">LOCATION</span>
+              <p class="detail-text">India • Student, Vibe Coder &amp; Open to Internships</p>
+            </div>
+
+            <div class="detail-block">
+              <span class="mono-label">FIND ME ONLINE</span>
+              <div id="contact-socials" class="social-row"></div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="editorial-form" novalidate>
+            <!-- Honeypot spam trap -->
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+
+            <div class="form-row-2">
+              <div class="field-wrap">
+                <label for="form-name">Your Name *</label>
+                <input id="form-name" name="name" type="text" placeholder="Rahul Sharma" required />
+                <span id="name-error" class="field-err"></span>
+              </div>
+
+              <div class="field-wrap">
+                <label for="form-email">Email Address *</label>
+                <input id="form-email" name="email" type="email" placeholder="rahul@example.com" required />
+                <span id="email-error" class="field-err"></span>
+              </div>
+            </div>
+
+            <div class="field-wrap">
+              <label for="form-subject">Subject</label>
+              <input id="form-subject" name="subject" type="text" placeholder="Internship / Collaboration / Hello" />
+            </div>
+
+            <div class="field-wrap">
+              <label for="form-message">Message *</label>
+              <textarea id="form-message" name="message" rows="5" placeholder="Write your message here..." required></textarea>
+              <span id="message-error" class="field-err"></span>
+            </div>
+
+            <div class="form-submit-row">
+              <button id="form-submit-btn" type="submit" class="btn-editorial btn-dark">
+                <span>Send Message</span>
+                <span aria-hidden="true">↗</span>
+              </button>
+              <span id="form-feedback" class="form-feedback" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================= -->
+  <footer class="site-footer border-top">
+    <div class="container footer-inner">
+      <div>
+        <span class="footer-brand">Sambit Sourav</span>
+        <p id="footer-text" class="mono-muted">Designed &amp; Built by Sambit Sourav</p>
+      </div>
+      <div class="footer-links">
+        <a href="#work">Projects</a>
+        <a href="#about">About</a>
+        <a href="#process">Workflow</a>
+        <a href="#contact">Contact</a>
+        <a href="#top">Back to Top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       EDITORIAL MODAL (PROJECT DETAILS & NOTES READER)
+  ========================================================= -->
+  <div id="editorial-modal" class="modal-backdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span id="modal-kicker" class="mono-label">PROJECT DETAILS</span>
+        <button id="modal-close" type="button" class="menu-close-btn" aria-label="Close modal">
+          <span>Close</span>
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-stack" aria-live="polite"></div>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>

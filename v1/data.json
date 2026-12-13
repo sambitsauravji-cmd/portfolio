@@ -1,0 +1,119 @@
+{
+  "name": "Sambit Sourav",
+  "role": [
+    "Full Stack Developer",
+    "Vibe Coder",
+    "Web Engineer",
+    "Problem Solver"
+  ],
+  "bio": "I build clean, fast, and thoughtful web experiences — combining web fundamentals with vibe coding to turn ideas into real products.",
+  "about": {
+    "description": "I'm Sambit Sourav, a student and web developer from India with a deep interest in building things that live on the internet. I enjoy the full journey — from designing the structure of a page to vibe coding rapid prototypes and deploying them live. Currently leveling up my skills one project at a time.",
+    "image": "../profile.jpg",
+    "stats": [
+      {
+        "label": "Projects Built",
+        "value": "4+"
+      },
+      {
+        "label": "Technologies",
+        "value": "8+"
+      },
+      {
+        "label": "Cups of Coffee",
+        "value": "∞"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "category": "Languages",
+      "items": ["HTML", "CSS", "JavaScript", "Python"]
+    },
+    {
+      "category": "Frameworks & Libraries",
+      "items": ["React", "Node.js", "Express"]
+    },
+    {
+      "category": "Tools & Workflow",
+      "items": ["Git", "GitHub", "VS Code", "Figma", "Vibe Coding (AI Dev)"]
+    }
+  ],
+  "projects": [
+    {
+      "title": "Swami Omkarananda Website",
+      "description": "Full-stack ashram visitor & admin platform featuring spiritual content, media gallery, course/batch seat booking with transactional locking, Razorpay payments, and donation schemes.",
+      "tags": ["FastAPI", "PostgreSQL", "SQLAlchemy", "Vanilla JS", "Razorpay", "JWT / RBAC"],
+      "github": "https://github.com/sambitsauravji-cmd/swami_omkaranand",
+      "live": "https://swamiji-demo.vercel.app"
+    },
+    {
+      "title": "AetherCast",
+      "description": "Next-gen atmospheric weather intelligence web application featuring 60 FPS particle simulations, 36-hour & 7-day forecasts, live city clocks, and full Air Quality Index telemetry.",
+      "tags": ["JavaScript", "HTML5 Canvas", "CSS3 Glassmorphism", "REST API", "Open-Meteo"],
+      "github": "https://github.com/sambitsauravji-cmd/weather-app-project",
+      "live": "https://sambitsauravji-cmd.github.io/weather-app-project/"
+    },
+    {
+      "title": "Portfolio v1",
+      "description": "My first portfolio website — built to learn HTML & CSS fundamentals. Replaced by this version.",
+      "tags": ["HTML", "CSS"],
+      "github": "https://github.com/sambitsauravji-cmd/portfolio",
+      "live": "#"
+    }
+  ],
+  "journal": [
+    {
+      "tag": "VIBE CODING",
+      "date": "Note 01",
+      "title": "Blending Fundamentals with Vibe Coding",
+      "excerpt": "How understanding HTML, CSS, and JS fundamentals helps me steer AI tools faster and build cleaner real-world products.",
+      "body": [
+        "Vibe coding lets me move from an idea in my head to a working UI in minutes instead of days.",
+        "Because I also practice core HTML, CSS, JavaScript, and React fundamentals, I can review, debug, and refine the generated code properly before shipping."
+      ]
+    },
+    {
+      "tag": "CANVAS & APIs",
+      "date": "Note 02",
+      "title": "Building AetherCast with HTML5 Canvas & Open-Meteo",
+      "excerpt": "Combining 60 FPS particle simulations with 36-hour & 7-day forecasts, live city clocks, and AQI data in vanilla JavaScript.",
+      "body": [
+        "In AetherCast, the challenge was keeping the 60 FPS atmospheric canvas animations smooth while fetching forecast and Air Quality Index telemetry from the Open-Meteo REST API.",
+        "Keeping the render loop lightweight and separating API calls from UI updates helped keep the experience fast."
+      ]
+    },
+    {
+      "tag": "LEARNING",
+      "date": "Note 03",
+      "title": "Leveling Up One Project at a Time",
+      "excerpt": "Enjoying the complete journey — from structuring a page in Figma and VS Code to pushing on GitHub and deploying live.",
+      "body": [
+        "Each project teaches something new — whether it's canvas animations in AetherCast, full-stack booking and payments in Swami Omkarananda Website, or building apps with React, Node.js, and Express.",
+        "I'm constantly exploring new tools while strengthening my core JavaScript and Python skills."
+      ]
+    }
+  ],
+  "contact": {
+    "intro": "I'm currently open to new opportunities and collaborations. Whether it's a project, a question, or just a hello — my inbox is open.",
+    "email": "sambitsauravji@gmail.com",
+    "socials": [
+      {
+        "label": "GitHub",
+        "url": "https://github.com/sambitsauravji-cmd/portfolio",
+        "icon": "GH"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/sambit-sourav-0107b02b5/",
+        "icon": "LI"
+      },
+      {
+        "label": "Twitter",
+        "url": "https://x.com/SambitSourav11",
+        "icon": "X"
+      }
+    ]
+  },
+  "footer": "Designed & Built by Sambit Sourav"
+}
