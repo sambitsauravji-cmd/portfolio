@@ -126,6 +126,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   initContactForm(data.contact?.email || "sambitsauravji@gmail.com");
   initModal();
   initRevealObserver();
+  initKingCard3D();
 });
 
 function renderHero(data) {
@@ -624,6 +625,55 @@ function initRevealObserver() {
   );
 
   els.forEach((el) => observer.observe(el));
+}
+
+function initKingCard3D() {
+  const card = document.querySelector(".king-card-3d");
+  const stage = document.querySelector(".king-card-stage");
+  if (!card || !stage) return;
+
+  let rotY = 0;
+  let tiltX = 0;
+  const baseVelY = 0.25;
+  let extraVelY = 0;
+
+  let lastX = null;
+  let lastY = null;
+
+  stage.addEventListener(
+    "pointermove",
+    (e) => {
+      if (lastX !== null && lastY !== null) {
+        const dx = e.clientX - lastX;
+        const dy = e.clientY - lastY;
+        extraVelY = Math.max(-5, Math.min(5, extraVelY + dx * 0.07));
+        tiltX = Math.max(-20, Math.min(20, tiltX - dy * 0.15));
+      }
+      lastX = e.clientX;
+      lastY = e.clientY;
+    },
+    { passive: true }
+  );
+
+  stage.addEventListener("pointerleave", () => {
+    lastX = null;
+    lastY = null;
+  });
+
+  function tick(time) {
+    rotY += baseVelY + extraVelY;
+    extraVelY *= 0.92;
+    tiltX *= 0.94;
+
+    const autoTiltX = Math.sin(time * 0.0012) * 8 + tiltX;
+    const autoTiltZ = Math.cos(time * 0.001) * 3;
+    const floatY = Math.sin(time * 0.0018) * 7;
+
+    card.style.transform = `translateY(${floatY.toFixed(2)}px) rotateX(${autoTiltX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) rotateZ(${autoTiltZ.toFixed(2)}deg)`;
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
 }
 
 function showToast(msg) {

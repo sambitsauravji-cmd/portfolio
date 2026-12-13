@@ -18,7 +18,7 @@
     rel="stylesheet"
   />
 
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body>
   <!-- Scroll Progress Line -->
@@ -93,28 +93,50 @@
           <span class="mono-label">WEB DEV &amp; VIBE CODING</span>
         </div>
 
-        <h1 class="hero-display reveal">
-          Hi, I'm <em class="serif-italic">Sambit</em> Sourav.<br />
-          <span id="typewriter" class="typewriter-line">Full Stack Developer</span><span class="cursor-bar" aria-hidden="true">|</span>
-        </h1>
+        <div class="hero-stage">
+          <div class="hero-main-col">
+            <h1 class="hero-display reveal">
+              Hi, I'm <em class="serif-italic">Sambit</em> Sourav.<br />
+              <span id="typewriter" class="typewriter-line">Full Stack Developer</span><span class="cursor-bar" aria-hidden="true">|</span>
+            </h1>
 
-        <div class="hero-bottom-grid reveal">
-          <div class="hero-intro">
-            <p id="hero-bio" class="lead-copy">
-              I build clean, fast, and thoughtful web experiences — combining web fundamentals with vibe coding to turn ideas into real products.
-            </p>
-            <div class="hero-cta-row">
-              <a href="#work" class="btn-editorial btn-ivory">
-                <span>View Projects</span>
-                <span aria-hidden="true">↗</span>
-              </a>
-              <button id="copy-email-hero" type="button" class="btn-editorial btn-outline">
-                <span>Copy Email</span>
-              </button>
+            <div class="hero-bottom-grid reveal">
+              <div class="hero-intro">
+                <p id="hero-bio" class="lead-copy">
+                  I build clean, fast, and thoughtful web experiences — combining web fundamentals with vibe coding to turn ideas into real products.
+                </p>
+                <div class="hero-cta-row">
+                  <a href="#work" class="btn-editorial btn-ivory">
+                    <span>View Projects</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                  <button id="copy-email-hero" type="button" class="btn-editorial btn-outline">
+                    <span>Copy Email</span>
+                  </button>
+                </div>
+              </div>
+
+              <div id="hero-stats" class="hero-metrics"></div>
             </div>
           </div>
 
-          <div id="hero-stats" class="hero-metrics"></div>
+          <!-- 3D Black & Gold Glass King Card -->
+          <div class="king-card-stage reveal" aria-hidden="true">
+            <div class="king-card-3d">
+              <div class="king-face king-front">
+                <img src="king-card.jpg" alt="King of Spades" class="king-artwork" />
+                <div class="king-glass-sheen"></div>
+              </div>
+
+              <div class="king-face king-back">
+                <div class="king-glass-sheen"></div>
+                <div class="king-back-frame">
+                  <span class="king-back-mono">SS</span>
+                  <span class="king-back-sub">SAMBIT SOURAV</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -363,6 +385,6 @@
   <!-- Toast Container -->
   <div id="toast-container" class="toast-stack" aria-live="polite"></div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
