@@ -1,340 +1,327 @@
 // ================================================================
-// STUDENT & VIBE CODER EDITORIAL PORTFOLIO SCRIPT
+// SCRIPT.JS — Sambit Sourav | Web Developer Portfolio
+// Interactive Canvas, Dynamic Loaders, Smooth Animations & UX
 // ================================================================
 
-const FALLBACK_DATA = {
-  name: "Sambit Sourav",
-  role: ["Full Stack Developer", "Vibe Coder", "Web Engineer", "Problem Solver"],
-  bio: "I build clean, fast, and thoughtful web experiences — combining web fundamentals with vibe coding to turn ideas into real products.",
-  about: {
-    description:
-      "I'm Sambit Sourav, a student and web developer from India with a deep interest in building things that live on the internet. I enjoy the full journey — from designing the structure of a page to vibe coding rapid prototypes and deploying them live. Currently leveling up my skills one project at a time.",
-    stats: [
-      { label: "Projects Built", value: "4+" },
-      { label: "Technologies", value: "8+" },
-      { label: "Cups of Coffee", value: "∞" }
-    ]
-  },
-  skills: [
-    { category: "Languages", items: ["HTML", "CSS", "JavaScript", "Python"] },
-    { category: "Frameworks & Libraries", items: ["React", "Node.js", "Express"] },
-    { category: "Tools & Workflow", items: ["Git", "GitHub", "VS Code", "Figma", "Vibe Coding (AI Dev)"] }
-  ],
-  projects: [
-    {
-      "title": "Swami Omkarananda Website",
-      "description":
-        "Full-stack ashram visitor & admin platform featuring spiritual content, media gallery, course/batch seat booking with transactional locking, Razorpay payments, and donation schemes.",
-      "tags": ["FastAPI", "PostgreSQL", "SQLAlchemy", "Vanilla JS", "Razorpay", "JWT / RBAC"],
-      "github": "https://github.com/sambitsauravji-cmd/swami_omkaranand",
-      "live": "https://swamiji-demo.vercel.app"
-    },
-    {
-      title: "AetherCast",
-      description:
-        "Next-gen atmospheric weather intelligence web application featuring 60 FPS particle simulations, 36-hour & 7-day forecasts, live city clocks, and full Air Quality Index telemetry.",
-      tags: ["JavaScript", "HTML5 Canvas", "CSS3 Glassmorphism", "REST API", "Open-Meteo"],
-      github: "https://github.com/sambitsauravji-cmd/weather-app-project",
-      live: "https://sambitsauravji-cmd.github.io/weather-app-project/"
-    },
-    {
-      title: "Portfolio v1",
-      description:
-        "My first portfolio website — built to learn HTML & CSS fundamentals. Replaced by this version.",
-      tags: ["HTML", "CSS"],
-      github: "https://github.com/sambitsauravji-cmd/portfolio",
-      live: "#"
-    }
-  ],
-  journal: [
-    {
-      tag: "VIBE CODING",
-      date: "Note 01",
-      title: "Blending Fundamentals with Vibe Coding",
-      excerpt:
-        "How understanding HTML, CSS, and JS fundamentals helps me steer AI tools faster and build cleaner real-world products.",
-      body: [
-        "Vibe coding lets me move from an idea in my head to a working UI in minutes instead of days.",
-        "Because I also practice core HTML, CSS, JavaScript, and React fundamentals, I can review, debug, and refine the generated code properly before shipping."
-      ]
-    },
-    {
-      tag: "CANVAS & APIs",
-      date: "Note 02",
-      title: "Building AetherCast with HTML5 Canvas & Open-Meteo",
-      excerpt:
-        "Combining 60 FPS particle simulations with 36-hour & 7-day forecasts, live city clocks, and AQI data in vanilla JavaScript.",
-      body: [
-        "In AetherCast, the challenge was keeping the 60 FPS atmospheric canvas animations smooth while fetching forecast and Air Quality Index telemetry from the Open-Meteo REST API.",
-        "Keeping the render loop lightweight and separating API calls from UI updates helped keep the experience fast."
-      ]
-    },
-    {
-      tag: "LEARNING",
-      date: "Note 03",
-      title: "Leveling Up One Project at a Time",
-      excerpt:
-        "Enjoying the complete journey — from structuring a page in Figma and VS Code to pushing on GitHub and deploying live.",
-      body: [
-        "Each project teaches something new — whether it's canvas animations in AetherCast, full-stack booking and payments in Swami Omkarananda Website, or building apps with React, Node.js, and Express.",
-        "I'm constantly exploring new tools while strengthening my core JavaScript and Python skills."
-      ]
-    }
-  ],
-  contact: {
-    intro:
-      "I'm currently open to new opportunities and collaborations. Whether it's a project, a question, or just a hello — my inbox is open.",
-    email: "sambitsauravji@gmail.com",
-    socials: [
-      { label: "GitHub", url: "https://github.com/sambitsauravji-cmd/portfolio", icon: "GH" },
-      { label: "LinkedIn", url: "https://www.linkedin.com/in/sambit-sourav-0107b02b5/", icon: "LI" },
-      { label: "Twitter", url: "https://x.com/SambitSourav11", icon: "X" }
-    ]
-  },
-  footer: "Designed & Built by Sambit Sourav"
-};
+let portfolioData = null;
+let activeSkillCategory = "All";
 
-let activeSkillFilter = "All";
-
-async function loadPortfolioData() {
+// ----------------------------------------------------------------
+// 1. ENTRY POINT & DATA LOADER
+// ----------------------------------------------------------------
+async function initPortfolio() {
   try {
-    const res = await fetch("data.json");
-    if (!res.ok) throw new Error("Failed fetch");
-    return await res.json();
-  } catch {
-    return FALLBACK_DATA;
+    const response = await fetch("data.json");
+    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+    
+    portfolioData = await response.json();
+
+    // Populate all page sections dynamically
+    renderHero(portfolioData);
+    renderAbout(portfolioData.about);
+    renderSkills(portfolioData.skills);
+    renderProjects(portfolioData.projects);
+    renderContact(portfolioData.contact);
+    renderFooter(portfolioData.footer);
+
+    // Initialize interactive modules
+    initTypewriter(portfolioData.role);
+    initAmbientCanvas();
+    initCursorSpotlight();
+    initScrollProgressAndNav();
+    initLiveClock(portfolioData.about?.timeZone || "Asia/Kolkata");
+    initContactForm(portfolioData.contact?.email);
+    initCopyButtons(portfolioData.contact?.email);
+    initMobileDrawer();
+
+  } catch (error) {
+    console.error("Failed to initialize portfolio:", error);
+    showToast("Could not load data.json. Check console.", "error");
   }
 }
 
-document.addEventListener("DOMContentLoaded", async () => {
-  const data = await loadPortfolioData();
-
-  renderHero(data);
-  renderWork(data.projects || []);
-  renderAboutAndSkills(data.about, data.skills || []);
-  renderJournal(data.journal || FALLBACK_DATA.journal);
-  renderContact(data.contact || FALLBACK_DATA.contact);
-  renderFooter(data.footer);
-
-  initTypewriter(data.role || FALLBACK_DATA.role);
-  initLiveClock();
-  initScrollHeaderAndProgress();
-  initFullscreenMenu();
-  initProcessSlider();
-  initCopyButtons(data.contact?.email || "sambitsauravji@gmail.com");
-  initContactForm(data.contact?.email || "sambitsauravji@gmail.com");
-  initModal();
-  initRevealObserver();
-});
-
+// ----------------------------------------------------------------
+// 2. HERO SECTION
+// ----------------------------------------------------------------
 function renderHero(data) {
   const bioEl = document.getElementById("hero-bio");
   if (bioEl && data.bio) bioEl.textContent = data.bio;
-
-  const statsEl = document.getElementById("hero-stats");
-  if (statsEl && data.about?.stats) {
-    statsEl.innerHTML = data.about.stats
-      .map(
-        (s) => `
-      <div class="metric-cell">
-        <span class="metric-val">${s.value}</span>
-        <span class="metric-lbl">${s.label}</span>
-      </div>`
-      )
-      .join("");
-  }
 }
 
 function initTypewriter(roles) {
-  const el = document.getElementById("typewriter");
-  if (!el || !roles.length) return;
+  const typewriterEl = document.getElementById("typewriter");
+  if (!typewriterEl || !roles || !roles.length) return;
 
   let roleIdx = 0;
-  let charIdx = roles[0].length;
-  let deleting = true;
+  let charIdx = 0;
+  let isDeleting = false;
 
-  function step() {
-    const current = roles[roleIdx];
-    if (deleting) {
+  function typeStep() {
+    const currentRole = roles[roleIdx];
+
+    if (isDeleting) {
+      typewriterEl.textContent = currentRole.substring(0, charIdx - 1);
       charIdx--;
-      el.textContent = current.slice(0, charIdx);
     } else {
+      typewriterEl.textContent = currentRole.substring(0, charIdx + 1);
       charIdx++;
-      el.textContent = current.slice(0, charIdx);
     }
 
-    let delay = deleting ? 40 : 85;
-    if (!deleting && charIdx === current.length) {
-      deleting = true;
-      delay = 1900;
-    } else if (deleting && charIdx === 0) {
-      deleting = false;
+    let delay = isDeleting ? 45 : 95;
+
+    if (!isDeleting && charIdx === currentRole.length) {
+      delay = 2000;
+      isDeleting = true;
+    } else if (isDeleting && charIdx === 0) {
+      isDeleting = false;
       roleIdx = (roleIdx + 1) % roles.length;
-      delay = 350;
+      delay = 400;
     }
-    setTimeout(step, delay);
+
+    setTimeout(typeStep, delay);
   }
 
-  setTimeout(step, 1600);
+  typeStep();
 }
 
-function renderWork(projects) {
-  const list = document.getElementById("work-list");
-  if (!list) return;
+// ----------------------------------------------------------------
+// 3. ABOUT SECTION (BENTO GRID)
+// ----------------------------------------------------------------
+function renderAbout(about) {
+  if (!about) return;
 
-  list.innerHTML = "";
-  projects.forEach((proj, idx) => {
-    const num = String(idx + 1).padStart(2, "0");
-    const row = document.createElement("article");
-    row.className = "work-row reveal";
+  // Description
+  const descEl = document.getElementById("about-description");
+  if (descEl && about.description) descEl.textContent = about.description;
 
-    const tagsHtml = (proj.tags || [])
-      .map((t) => `<span class="tag-chip">${t}</span>`)
-      .join("");
+  // Stats
+  const statsContainer = document.getElementById("about-stats");
+  if (statsContainer && about.stats) {
+    statsContainer.innerHTML = "";
+    about.stats.forEach(stat => {
+      const item = document.createElement("div");
+      item.className = "stat-item";
+      
+      const numMatch = stat.value.match(/\d+/);
+      const targetNum = numMatch ? parseInt(numMatch[0]) : null;
+      const suffix = numMatch ? stat.value.replace(numMatch[0], '') : '';
 
-    const liveLink =
-      proj.live && proj.live !== "#"
-        ? `<a href="${proj.live}" target="_blank" rel="noopener noreferrer" class="mini-action primary">Live ↗</a>`
-        : "";
-
-    row.innerHTML = `
-      <span class="work-idx">${num}</span>
-      <button type="button" class="work-title-btn" data-proj-idx="${idx}">
-        <h3 class="work-title">${proj.title}</h3>
-      </button>
-      <div>
-        <p class="work-desc">${proj.description}</p>
-        <div class="work-tags">${tagsHtml}</div>
-      </div>
-      <div class="work-actions">
-        <button type="button" class="mini-action" data-proj-idx="${idx}">Details</button>
-        <a href="${proj.github}" target="_blank" rel="noopener noreferrer" class="mini-action">GitHub ↗</a>
-        ${liveLink}
-      </div>
-    `;
-
-    row.querySelectorAll("[data-proj-idx]").forEach((btn) => {
-      btn.addEventListener("click", () => openProjectModal(proj, num));
+      item.innerHTML = `
+        <div class="stat-number" ${targetNum !== null ? `data-target="${targetNum}" data-suffix="${suffix}"` : ''}>
+          ${targetNum !== null ? '0' : stat.value}
+        </div>
+        <div class="stat-label">${stat.label}</div>
+      `;
+      statsContainer.appendChild(item);
     });
 
-    list.appendChild(row);
-  });
-}
-
-function renderAboutAndSkills(about, skillGroups) {
-  const desc = document.getElementById("about-description");
-  if (desc && about?.description) desc.textContent = about.description;
-
-  const tabsEl = document.getElementById("skills-tabs");
-  if (!tabsEl) return;
-
-  const categories = ["All", ...skillGroups.map((g) => g.category)];
-
-  function drawTabs() {
-    tabsEl.innerHTML = "";
-    categories.forEach((cat) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `filter-pill ${activeSkillFilter === cat ? "active" : ""}`;
-      btn.textContent = cat;
-      btn.addEventListener("click", () => {
-        activeSkillFilter = cat;
-        drawTabs();
-        drawGrid();
-      });
-      tabsEl.appendChild(btn);
-    });
+    observeStatsCounter();
   }
+}
 
-  function drawGrid() {
-    const grid = document.getElementById("skills-grid");
-    if (!grid) return;
-    grid.innerHTML = "";
+// Animate numbers counting up on viewport entry
+function observeStatsCounter() {
+  const statNumbers = document.querySelectorAll(".stat-number[data-target]");
+  if (!statNumbers.length) return;
 
-    skillGroups.forEach((group) => {
-      if (activeSkillFilter === "All" || activeSkillFilter === group.category) {
-        group.items.forEach((item) => {
-          const cell = document.createElement("div");
-          cell.className = "skill-cell";
-          cell.innerHTML = `
-            <span class="skill-name">${item}</span>
-            <span class="skill-cat">${group.category}</span>
-          `;
-          grid.appendChild(cell);
-        });
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateStatCount(entry.target);
+        obs.unobserve(entry.target);
       }
     });
-  }
+  }, { threshold: 0.3 });
 
-  drawTabs();
-  drawGrid();
+  statNumbers.forEach(num => observer.observe(num));
 }
 
-function initProcessSlider() {
-  const track = document.getElementById("process-track");
-  const prevBtn = document.getElementById("process-prev");
-  const nextBtn = document.getElementById("process-next");
-  const counter = document.getElementById("process-counter");
-  const bar = document.getElementById("process-progress-bar");
-  if (!track || !prevBtn || !nextBtn) return;
+function animateStatCount(el) {
+  const target = parseInt(el.getAttribute("data-target"));
+  if (isNaN(target)) return;
 
-  const slides = track.querySelectorAll(".process-slide");
-  const total = slides.length;
-  let index = 0;
+  const suffix = el.getAttribute("data-suffix") || "";
+  const duration = 1200;
+  const stepTime = 25;
+  const steps = duration / stepTime;
+  const increment = target / steps;
+  let current = 0;
 
-  function update() {
-    const isDesktop = window.innerWidth >= 768;
-    const maxIndex = isDesktop ? Math.max(0, total - 2) : total - 1;
-    if (index > maxIndex) index = maxIndex;
-    if (index < 0) index = 0;
+  const timer = setInterval(() => {
+    current += increment;
+    if (current >= target) {
+      el.textContent = `${target}${suffix}`;
+      clearInterval(timer);
+    } else {
+      el.textContent = `${Math.floor(current)}${suffix}`;
+    }
+  }, stepTime);
+}
 
-    const stepPercent = isDesktop ? 50 : 100;
-    track.style.transform = `translateX(-${index * stepPercent}%)`;
-    if (counter) counter.textContent = `0${index + 1} / 0${total}`;
-    if (bar) {
-      const pct = ((index + (isDesktop ? 2 : 1)) / total) * 100;
-      bar.style.width = `${Math.min(100, pct)}%`;
+// Real-time IST Clock
+function initLiveClock(timeZone) {
+  const clockEl = document.getElementById("live-ist-time");
+  if (!clockEl) return;
+
+  function updateTime() {
+    try {
+      const now = new Date();
+      const timeString = now.toLocaleTimeString("en-US", {
+        timeZone: timeZone,
+        hour12: true,
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit"
+      });
+      clockEl.textContent = timeString;
+    } catch (e) {
+      clockEl.textContent = new Date().toLocaleTimeString();
     }
   }
 
-  prevBtn.addEventListener("click", () => {
-    index = Math.max(0, index - 1);
-    update();
-  });
-
-  nextBtn.addEventListener("click", () => {
-    const isDesktop = window.innerWidth >= 768;
-    const maxIndex = isDesktop ? Math.max(0, total - 2) : total - 1;
-    index = index >= maxIndex ? 0 : index + 1;
-    update();
-  });
-
-  window.addEventListener("resize", update);
-  update();
+  updateTime();
+  setInterval(updateTime, 1000);
 }
 
-function renderJournal(entries) {
-  const grid = document.getElementById("journal-grid");
-  if (!grid) return;
+// ----------------------------------------------------------------
+// 4. SKILLS SECTION WITH FILTER TABS
+// ----------------------------------------------------------------
+function renderSkills(skillGroups) {
+  if (!skillGroups) return;
+
+  // Render Filter Tabs
+  const filterContainer = document.getElementById("skills-filter-container");
+  if (filterContainer) {
+    filterContainer.innerHTML = "";
+    
+    // Add "All" Tab
+    const allBtn = document.createElement("button");
+    allBtn.className = `skill-tab-btn ${activeSkillCategory === "All" ? "active" : ""}`;
+    allBtn.textContent = "All Skills";
+    allBtn.addEventListener("click", () => {
+      activeSkillCategory = "All";
+      updateActiveSkillTab();
+      filterSkillCards(skillGroups);
+    });
+    filterContainer.appendChild(allBtn);
+
+    // Add Category Tabs
+    skillGroups.forEach(group => {
+      const btn = document.createElement("button");
+      btn.className = `skill-tab-btn ${activeSkillCategory === group.category ? "active" : ""}`;
+      btn.textContent = group.category;
+      btn.addEventListener("click", () => {
+        activeSkillCategory = group.category;
+        updateActiveSkillTab();
+        filterSkillCards(skillGroups);
+      });
+      filterContainer.appendChild(btn);
+    });
+  }
+
+  filterSkillCards(skillGroups);
+}
+
+function updateActiveSkillTab() {
+  document.querySelectorAll(".skill-tab-btn").forEach(btn => {
+    if (btn.textContent === activeSkillCategory || (activeSkillCategory === "All" && btn.textContent === "All Skills")) {
+      btn.classList.add("active");
+    } else {
+      btn.classList.remove("active");
+    }
+  });
+}
+
+function filterSkillCards(skillGroups) {
+  const container = document.getElementById("skills-container");
+  if (!container) return;
+
+  container.innerHTML = "";
+
+  const itemsToRender = [];
+  skillGroups.forEach(group => {
+    if (activeSkillCategory === "All" || activeSkillCategory === group.category) {
+      group.items.forEach(item => {
+        itemsToRender.push({
+          name: typeof item === "string" ? item : item.name,
+          category: group.category
+        });
+      });
+    }
+  });
+
+  itemsToRender.forEach(skill => {
+    const card = document.createElement("div");
+    card.className = "skill-card glass-card";
+
+    card.innerHTML = `
+      <div class="skill-card-left">
+        <span class="skill-bullet-icon">▹</span>
+        <div class="skill-info">
+          <span class="skill-name">${skill.name}</span>
+          <span class="skill-category-label">${skill.category}</span>
+        </div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+// ----------------------------------------------------------------
+// 5. PROJECTS SECTION
+// ----------------------------------------------------------------
+function renderProjects(projects) {
+  const grid = document.getElementById("projects-grid");
+  if (!grid || !projects) return;
 
   grid.innerHTML = "";
-  entries.forEach((entry) => {
-    const card = document.createElement("article");
-    card.className = "journal-card";
+
+  projects.forEach(project => {
+    const card = document.createElement("div");
+    card.className = "project-card glass-card";
+
+    // Tags
+    const tagsHtml = (project.tags || [])
+      .map(tag => `<span class="project-tag">${tag}</span>`)
+      .join("");
+
     card.innerHTML = `
       <div>
-        <span class="mono-label">${entry.tag} • ${entry.date}</span>
-        <h3 class="journal-title">${entry.title}</h3>
-        <p class="journal-excerpt">${entry.excerpt}</p>
+        <div class="project-card-top">
+          <span class="project-badge-pill">Project</span>
+          <span class="project-icon">⬡</span>
+        </div>
+        <h3 class="project-title">${project.title}</h3>
+        <p class="project-description">${project.description}</p>
       </div>
-      <button type="button" class="journal-read-btn">Read Note →</button>
+      <div>
+        <div class="project-tags">${tagsHtml}</div>
+        <div class="project-actions">
+          <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="project-btn">
+            <span>GitHub</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+          </a>
+          ${project.live && project.live !== "#" ? `
+          <a href="${project.live}" target="_blank" rel="noopener noreferrer" class="project-btn project-btn-primary">
+            <span>Live Demo</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
+          </a>
+          ` : ''}
+        </div>
+      </div>
     `;
-    card.querySelector(".journal-read-btn").addEventListener("click", () => openJournalModal(entry));
+
     grid.appendChild(card);
   });
 }
 
+// ----------------------------------------------------------------
+// 6. CONTACT SECTION & INTERACTIVE FORM
+// ----------------------------------------------------------------
 function renderContact(contact) {
+  if (!contact) return;
+
   const introEl = document.getElementById("contact-intro");
   if (introEl && contact.intro) introEl.textContent = contact.intro;
 
@@ -344,299 +331,328 @@ function renderContact(contact) {
     emailEl.href = `mailto:${contact.email}`;
   }
 
-  const socials = contact.socials || [];
-  const contactSocials = document.getElementById("contact-socials");
-  const menuSocials = document.getElementById("menu-socials");
+  // Social Links
+  const linksContainer = document.getElementById("contact-links");
+  if (linksContainer && contact.socials) {
+    linksContainer.innerHTML = "";
+    contact.socials.forEach(social => {
+      const a = document.createElement("a");
+      a.href = social.url;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.className = "social-btn";
+      const label = social.label || social.name || "Link";
+      a.title = label;
 
-  [contactSocials, menuSocials].forEach((container) => {
-    if (!container) return;
-    container.innerHTML = socials
-      .map(
-        (s) =>
-          `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="${
-            container === contactSocials ? "social-pill" : ""
-          }">${s.label} ↗</a>`
-      )
-      .join("");
-  });
-}
-
-function renderFooter(text) {
-  const el = document.getElementById("footer-text");
-  if (el) {
-    el.textContent = `© ${new Date().getFullYear()} — ${text || "Designed & Built by Sambit Sourav"}`;
-  }
-}
-
-function initLiveClock() {
-  const el = document.getElementById("live-ist-clock");
-  if (!el) return;
-
-  function tick() {
-    try {
-      const str = new Date().toLocaleTimeString("en-IN", {
-        timeZone: "Asia/Kolkata",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: true
-      });
-      el.textContent = `${str} IST`;
-    } catch {
-      el.textContent = new Date().toLocaleTimeString();
-    }
-  }
-  tick();
-  setInterval(tick, 30000);
-}
-
-function initScrollHeaderAndProgress() {
-  const header = document.getElementById("site-header");
-  const bar = document.getElementById("scroll-progress");
-
-  window.addEventListener(
-    "scroll",
-    () => {
-      const y = window.scrollY;
-      if (header) {
-        header.classList.toggle("scrolled", y > 24);
+      let iconSvg = "";
+      const iconKey = (social.icon || label).toLowerCase();
+      if (iconKey.includes("gh") || iconKey.includes("github")) {
+        iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg>`;
+      } else if (iconKey.includes("li") || iconKey.includes("linkedin")) {
+        iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>`;
+      } else if (iconKey.includes("x") || iconKey.includes("twitter")) {
+        iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>`;
+      } else {
+        iconSvg = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>`;
       }
-      if (bar) {
-        const max = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.width = `${max > 0 ? (y / max) * 100 : 0}%`;
-      }
-    },
-    { passive: true }
-  );
-}
 
-function initFullscreenMenu() {
-  const toggleBtn = document.getElementById("menu-toggle");
-  const closeBtn = document.getElementById("menu-close");
-  const menu = document.getElementById("fullscreen-menu");
-  if (!toggleBtn || !menu) return;
-
-  function openMenu() {
-    menu.classList.add("open");
-    menu.setAttribute("aria-hidden", "false");
-    toggleBtn.setAttribute("aria-expanded", "true");
-    document.body.style.overflow = "hidden";
+      a.innerHTML = `${iconSvg} <span>${label}</span>`;
+      linksContainer.appendChild(a);
+    });
   }
-
-  function closeMenu() {
-    menu.classList.remove("open");
-    menu.setAttribute("aria-hidden", "true");
-    toggleBtn.setAttribute("aria-expanded", "false");
-    document.body.style.overflow = "";
-  }
-
-  toggleBtn.addEventListener("click", openMenu);
-  closeBtn?.addEventListener("click", closeMenu);
-  menu.querySelectorAll(".stagger-link").forEach((link) => {
-    link.addEventListener("click", closeMenu);
-  });
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.classList.contains("open")) closeMenu();
-  });
 }
-
-function initCopyButtons(email) {
-  const copy = () => {
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(email).then(() => showToast("Email copied to clipboard"));
-    } else {
-      showToast(email);
-    }
-  };
-  document.getElementById("copy-email-hero")?.addEventListener("click", copy);
-  document.getElementById("copy-email-btn")?.addEventListener("click", copy);
-}
-
-const WEB3FORMS_ACCESS_KEY = "2faef498-678d-46e6-9cbb-a35bd28480dc";
 
 function initContactForm(receiverEmail) {
   const form = document.getElementById("contact-form");
-  const feedback = document.getElementById("form-feedback");
   const submitBtn = document.getElementById("form-submit-btn");
-  const submitLabel = submitBtn?.querySelector("span:first-child");
-  if (!form) return;
+  const feedback = document.getElementById("form-feedback");
+  if (!form || !submitBtn) return;
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    if (form.website && form.website.value) return;
-
-    const nameErr = document.getElementById("name-error");
-    const emailErr = document.getElementById("email-error");
-    const msgErr = document.getElementById("message-error");
-    nameErr.textContent = "";
-    emailErr.textContent = "";
-    msgErr.textContent = "";
-    if (feedback) feedback.textContent = "";
+    document.getElementById("name-error").textContent = "";
+    document.getElementById("email-error").textContent = "";
+    document.getElementById("message-error").textContent = "";
+    feedback.textContent = "";
+    feedback.className = "form-feedback";
 
     const name = form.name.value.trim();
     const email = form.email.value.trim();
-    const subject = form.subject.value.trim() || "Portfolio Message";
+    const subject = form.subject.value.trim() || "Project Inquiry";
     const message = form.message.value.trim();
 
-    let valid = true;
-    if (name.length < 2) {
-      nameErr.textContent = "Please enter your name.";
-      valid = false;
+    let isValid = true;
+
+    if (!name || name.length < 2) {
+      document.getElementById("name-error").textContent = "Please enter your name.";
+      isValid = false;
     }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      emailErr.textContent = "Please enter a valid email address.";
-      valid = false;
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email)) {
+      document.getElementById("email-error").textContent = "Please enter a valid email address.";
+      isValid = false;
     }
-    if (message.length < 5) {
-      msgErr.textContent = "Please write a message.";
-      valid = false;
+
+    if (!message || message.length < 5) {
+      document.getElementById("message-error").textContent = "Please write a message.";
+      isValid = false;
     }
-    if (!valid) return;
 
-    if (submitBtn) submitBtn.disabled = true;
-    if (submitLabel) submitLabel.textContent = "Sending...";
-    if (feedback) feedback.textContent = "Sending message...";
+    if (!isValid) return;
 
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_ACCESS_KEY,
-          from_name: "Sambit Portfolio",
-          subject: `[Portfolio] ${subject}`,
-          name,
-          email,
-          replyto: email,
-          message,
-          botcheck: false
-        })
-      });
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = `<span>Sending...</span>`;
 
-      const result = await res.json().catch(() => null);
-      if (!res.ok || !result?.success) {
-        throw new Error(result?.message || "Failed to send message");
-      }
+    setTimeout(() => {
+      const mailtoUrl = `mailto:${receiverEmail || "sambitsauravji@gmail.com"}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Hi Sambit,\n\nFrom: ${name} (${email})\n\n${message}`)}`;
+      
+      feedback.textContent = "Message prepared! Opening email client...";
+      feedback.className = "form-feedback success";
+      showToast("Message prepared! Opening email client...", "success");
 
-      if (feedback) feedback.textContent = "Message sent! Thanks for reaching out.";
-      showToast("Message sent to Sambit!");
+      window.location.href = mailtoUrl;
+
       form.reset();
-    } catch (err) {
-      const errText = err?.message ? `Could not send: ${err.message}` : `Could not send right now. Please email ${receiverEmail}.`;
-      if (feedback) feedback.textContent = errText;
-      showToast("Failed to send message. Please try again.");
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-      if (submitLabel) submitLabel.textContent = "Send Message";
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = `
+        <span>Send Message</span>
+        <svg class="btn-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+      `;
+    }, 600);
+  });
+}
+
+function initCopyButtons(email) {
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        showToast("Email copied to clipboard!", "success");
+      }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
     }
-  });
-}
-
-let modalCloseFn = null;
-
-function initModal() {
-  const backdrop = document.getElementById("editorial-modal");
-  const closeBtn = document.getElementById("modal-close");
-  if (!backdrop) return;
-
-  modalCloseFn = () => {
-    backdrop.classList.remove("open");
-    backdrop.setAttribute("aria-hidden", "true");
-    document.body.style.overflow = "";
-  };
-
-  closeBtn?.addEventListener("click", modalCloseFn);
-  backdrop.addEventListener("click", (e) => {
-    if (e.target === backdrop) modalCloseFn();
-  });
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && backdrop.classList.contains("open")) modalCloseFn();
-  });
-}
-
-function openProjectModal(project, num) {
-  const backdrop = document.getElementById("editorial-modal");
-  const kicker = document.getElementById("modal-kicker");
-  const body = document.getElementById("modal-body");
-  if (!backdrop || !body) return;
-
-  if (kicker) kicker.textContent = `PROJECT ${num}`;
-  const tagsHtml = (project.tags || []).map((t) => `<span class="tag-chip">${t}</span>`).join("");
-  const liveBtn =
-    project.live && project.live !== "#"
-      ? `<a href="${project.live}" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-ivory">Visit Live Demo ↗</a>`
-      : "";
-
-  body.innerHTML = `
-    <h3>${project.title}</h3>
-    <p>${project.description}</p>
-    <div class="work-tags" style="margin-bottom: 1.5rem;">${tagsHtml}</div>
-    <p>Built by Sambit Sourav as part of my hands-on web development &amp; vibe coding journey — focusing on clean code, responsive layouts, and real functionality.</p>
-    <div class="modal-actions">
-      ${liveBtn}
-      <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn-editorial btn-outline">View GitHub Repository ↗</a>
-    </div>
-  `;
-
-  backdrop.classList.add("open");
-  backdrop.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function openJournalModal(entry) {
-  const backdrop = document.getElementById("editorial-modal");
-  const kicker = document.getElementById("modal-kicker");
-  const body = document.getElementById("modal-body");
-  if (!backdrop || !body) return;
-
-  if (kicker) kicker.textContent = `${entry.tag} • ${entry.date}`;
-  const paragraphs = (entry.body || []).map((p) => `<p>${p}</p>`).join("");
-
-  body.innerHTML = `
-    <h3>${entry.title}</h3>
-    ${paragraphs}
-  `;
-
-  backdrop.classList.add("open");
-  backdrop.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function initRevealObserver() {
-  const els = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window)) {
-    els.forEach((el) => el.classList.add("visible"));
-    return;
   }
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.12 }
-  );
+  function fallbackCopy(text) {
+    const tempInput = document.createElement("input");
+    tempInput.value = text;
+    document.body.appendChild(tempInput);
+    tempInput.select();
+    document.execCommand("copy");
+    document.body.removeChild(tempInput);
+    showToast("Email copied to clipboard!", "success");
+  }
 
-  els.forEach((el) => observer.observe(el));
+  const copyHeroBtn = document.getElementById("copy-email-hero");
+  if (copyHeroBtn) {
+    copyHeroBtn.addEventListener("click", () => copyText(email || "sambitsauravji@gmail.com"));
+  }
+
+  const copyContactBtn = document.getElementById("copy-email-btn");
+  if (copyContactBtn) {
+    copyContactBtn.addEventListener("click", () => copyText(email || "sambitsauravji@gmail.com"));
+  }
 }
 
-function showToast(msg) {
+// ----------------------------------------------------------------
+// 7. FOOTER
+// ----------------------------------------------------------------
+function renderFooter(text) {
+  const footerText = document.getElementById("footer-text");
+  if (footerText) {
+    footerText.textContent = `© ${new Date().getFullYear()} — ${text || "Designed & Built by Sambit Sourav"}`;
+  }
+}
+
+// ----------------------------------------------------------------
+// 8. AMBIENT BACKGROUND CANVAS
+// ----------------------------------------------------------------
+function initAmbientCanvas() {
+  const canvas = document.getElementById("ambient-canvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+  let width = (canvas.width = window.innerWidth);
+  let height = (canvas.height = window.innerHeight);
+
+  window.addEventListener("resize", () => {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  });
+
+  const particleCount = Math.min(Math.floor(window.innerWidth / 25), 35);
+  const particles = [];
+
+  for (let i = 0; i < particleCount; i++) {
+    particles.push({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      radius: Math.random() * 1.2 + 0.5,
+      speedX: (Math.random() - 0.5) * 0.25,
+      speedY: (Math.random() - 0.5) * 0.25,
+      alpha: Math.random() * 0.4 + 0.15,
+      color: Math.random() > 0.5 ? "rgba(232, 213, 163, " : "rgba(34, 197, 94, "
+    });
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.speedX;
+      p.y += p.speedY;
+
+      if (p.x < 0) p.x = width;
+      if (p.x > width) p.x = 0;
+      if (p.y < 0) p.y = height;
+      if (p.y > height) p.y = 0;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = p.color + p.alpha + ")";
+      ctx.fill();
+    }
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+}
+
+// ----------------------------------------------------------------
+// 9. CURSOR SPOTLIGHT
+// ----------------------------------------------------------------
+function initCursorSpotlight() {
+  const spotlight = document.getElementById("cursor-spotlight");
+  if (!spotlight) return;
+
+  window.addEventListener("mousemove", (e) => {
+    spotlight.style.left = `${e.clientX}px`;
+    spotlight.style.top = `${e.clientY}px`;
+  });
+}
+
+// ----------------------------------------------------------------
+// 10. SCROLL PROGRESS, STICKY NAV & SCROLL SPY
+// ----------------------------------------------------------------
+function initScrollProgressAndNav() {
+  const progressBar = document.getElementById("scroll-progress");
+  const header = document.getElementById("header");
+  const backToTop = document.getElementById("back-to-top");
+  const circle = document.getElementById("progress-ring-circle");
+  const navLinks = document.querySelectorAll(".nav-link");
+  const sections = document.querySelectorAll("section[id]");
+
+  const circumference = 2 * Math.PI * 20;
+
+  window.addEventListener("scroll", () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+
+    if (progressBar) progressBar.style.width = `${progress}%`;
+
+    if (header) {
+      if (scrollTop > 40) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+    }
+
+    if (backToTop && circle) {
+      if (scrollTop > 300) {
+        backToTop.classList.add("visible");
+      } else {
+        backToTop.classList.remove("visible");
+      }
+
+      const offset = circumference - (progress / 100) * circumference;
+      circle.style.strokeDashoffset = offset;
+    }
+
+    let currentSection = "";
+    sections.forEach(section => {
+      const top = section.offsetTop - 120;
+      const height = section.offsetHeight;
+      if (scrollTop >= top && scrollTop < top + height) {
+        currentSection = section.getAttribute("id");
+      }
+    });
+
+    navLinks.forEach(link => {
+      link.classList.remove("active");
+      if (link.getAttribute("href") === `#${currentSection}`) {
+        link.classList.add("active");
+      }
+    });
+  });
+
+  if (backToTop) {
+    backToTop.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  }
+}
+
+// ----------------------------------------------------------------
+// 11. MOBILE DRAWER MENU
+// ----------------------------------------------------------------
+function initMobileDrawer() {
+  const toggleBtn = document.getElementById("mobile-toggle");
+  const drawer = document.getElementById("mobile-drawer");
+  const mobileLinks = document.querySelectorAll(".mobile-link");
+
+  if (!toggleBtn || !drawer) return;
+
+  function toggleMenu() {
+    const isOpen = drawer.classList.contains("open");
+    if (isOpen) {
+      drawer.classList.remove("open");
+      toggleBtn.setAttribute("aria-expanded", "false");
+    } else {
+      drawer.classList.add("open");
+      toggleBtn.setAttribute("aria-expanded", "true");
+    }
+  }
+
+  toggleBtn.addEventListener("click", toggleMenu);
+
+  mobileLinks.forEach(link => {
+    link.addEventListener("click", () => {
+      drawer.classList.remove("open");
+      toggleBtn.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+// ----------------------------------------------------------------
+// 12. TOAST NOTIFICATION SYSTEM
+// ----------------------------------------------------------------
+function showToast(message, type = "success") {
   const container = document.getElementById("toast-container");
   if (!container) return;
-  const div = document.createElement("div");
-  div.className = "toast-msg";
-  div.textContent = msg;
-  container.appendChild(div);
+
+  const toast = document.createElement("div");
+  toast.className = `toast toast-${type}`;
+  toast.innerHTML = `<span>${message}</span>`;
+
+  container.appendChild(toast);
+
   setTimeout(() => {
-    div.style.opacity = "0";
-    div.style.transition = "opacity 0.3s ease";
-    setTimeout(() => div.remove(), 300);
-  }, 2800);
+    toast.style.transition = "opacity 0.4s ease, transform 0.4s ease";
+    toast.style.opacity = "0";
+    toast.style.transform = "translateY(15px)";
+    setTimeout(() => {
+      if (toast.parentNode) toast.parentNode.removeChild(toast);
+    }, 400);
+  }, 3000);
 }
+
+// ----------------------------------------------------------------
+// 13. INITIALIZE
+// ----------------------------------------------------------------
+document.addEventListener("DOMContentLoaded", initPortfolio);
