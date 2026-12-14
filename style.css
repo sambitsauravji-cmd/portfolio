@@ -652,6 +652,8 @@ img {
   height: 345px;
   transform-style: preserve-3d;
   will-change: transform;
+  touch-action: none;
+  cursor: grab;
 }
 
 .king-face {

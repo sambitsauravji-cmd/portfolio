@@ -640,25 +640,57 @@ function initKingCard3D() {
   let lastX = null;
   let lastY = null;
 
+  function applyDrag(clientX, clientY) {
+    if (lastX !== null && lastY !== null) {
+      const dx = clientX - lastX;
+      const dy = clientY - lastY;
+      extraVelY = Math.max(-6, Math.min(6, extraVelY + dx * 0.08));
+      tiltX = Math.max(-22, Math.min(22, tiltX - dy * 0.16));
+    }
+    lastX = clientX;
+    lastY = clientY;
+  }
+
+  function resetDrag() {
+    lastX = null;
+    lastY = null;
+  }
+
   stage.addEventListener(
     "pointermove",
     (e) => {
-      if (lastX !== null && lastY !== null) {
-        const dx = e.clientX - lastX;
-        const dy = e.clientY - lastY;
-        extraVelY = Math.max(-5, Math.min(5, extraVelY + dx * 0.07));
-        tiltX = Math.max(-20, Math.min(20, tiltX - dy * 0.15));
-      }
-      lastX = e.clientX;
-      lastY = e.clientY;
+      if (e.pointerType === "touch") return;
+      applyDrag(e.clientX, e.clientY);
     },
     { passive: true }
   );
 
-  stage.addEventListener("pointerleave", () => {
-    lastX = null;
-    lastY = null;
-  });
+  stage.addEventListener("pointerleave", resetDrag);
+
+  stage.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length === 1) {
+        lastX = e.touches[0].clientX;
+        lastY = e.touches[0].clientY;
+      }
+    },
+    { passive: true }
+  );
+
+  stage.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches.length === 1) {
+        e.preventDefault();
+        applyDrag(e.touches[0].clientX, e.touches[0].clientY);
+      }
+    },
+    { passive: false }
+  );
+
+  stage.addEventListener("touchend", resetDrag, { passive: true });
+  stage.addEventListener("touchcancel", resetDrag, { passive: true });
 
   function tick(time) {
     rotY += baseVelY + extraVelY;
